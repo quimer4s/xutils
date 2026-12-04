@@ -6,10 +6,10 @@ util_isdigit:
 	cmpb	$48, %dil
 	jl	.no
 	cmpb	$57, %dil
-	jg	.no
+	jg	.isdig_no
 	movq	$1, %rax
-.fini:
+.isdig_fini:
 	ret
-.no:
+.isdig_no:
 	movq	$0, %rax
-	jmp	.fini
+	jmp	.isdig_fini
