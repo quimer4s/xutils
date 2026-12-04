@@ -4,7 +4,7 @@
 
 util_isdigit:
 	cmpb	$48, %dil
-	jl	.no
+	jl	.isdig_no
 	cmpb	$57, %dil
 	jg	.isdig_no
 	movq	$1, %rax
