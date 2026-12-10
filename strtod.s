@@ -34,7 +34,7 @@ util_strtod:
 	cmpb	$0, %dil
 	je	.strtod_fini
 	#
-	cmpb	$'1', %dil
+	cmpb	$'0', %dil
 	jl	.strtod_fini
 	cmpb	$'9', %dil
 	jg	.strtod_fini
