@@ -1,12 +1,17 @@
-.section .rodata
-	.geng_msg_error: .string "geng: couldn't complete current operation: aborting!\n"
-	.geng_len_error: .quad   53
+# raw - enables raw mode in the terminal
+#
+# disables ECHO and ICANON from the current terminal
+# configuration so the programs using this config
+# can behave as games or tui apps
+#
+# juan diego pm
 
+.section .rodata
+	.geng_msg_error: .string "raw: couldn't complete current operation: aborting!\n"
+	.geng_len_error: .quad   52
 
 .section .bss
 	.geng_default_lflag: .zero 4
-
-	.abc: .zero 400
 
 .section .text
 
@@ -19,6 +24,9 @@
 .globl util_geng_start
 .globl util_geng_finish
 
+#
+# no args, no return
+#
 util_geng_start:
 	pushq	%rbp
 	movq	%rsp, %rbp
@@ -60,6 +68,9 @@ util_geng_start:
 	js	.geng_error
 	leave
 	ret
+#
+# no args, no return
+#
 util_geng_finish:
 	pushq	%rbp
 	movq	%rsp, %rbp
